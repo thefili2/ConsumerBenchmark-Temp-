@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen 4 26B (Basalt) — Consumer Bench</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" aria-label="Consumer Bench">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 18a9 9 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17.6 5.9 12.4 13" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word"><span>Consumer</span><span>Bench</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="benchmarks.html" class="active">Benchmarks</a>
+        <a href="the-rig.html">The Rig</a>
+        <a href="prompts.html">Prompts</a>
+        <a href="more-about.html">More about the project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+
+    <!-- PAGE CONTENT — edit freely. Building blocks: <h1> title, <h2>/<h3> section
+         headings, <p> paragraphs, <ul><li> bullets, <code> inline badges.
+         Copy an existing block and edit it to add a new section. -->
+
+    <div class="article-meta">
+      <span>Published Dec 14, 2026</span>
+      <span>Consumer Bench Team</span>
+    </div>
+
+    <h1>Qwen 4 26B (Basalt)</h1>
+    <p class="lead"><code>NVFP4</code> served through Basalt · <a href="the-rig.html">The rig</a></p>
+
+    <hr class="divider">
+
+    <h3>Overview</h3>
+
+    <p>For this run, Qwen 4 26B was served through <b>Basalt</b> using the <code>NVFP4</code> quantization with a <b>48k context window</b>. The model was noticeably faster than our earlier GGUF-based Qwen 4 run, finishing the first two prompts in a few minutes, though it stumbled on Prompt 3, where two of the three checks came back wrong.</p>
+
+    <h3>Benchmark results</h3>
+
+    <ul>
+      <li><b>Overall score</b>: 7/9 (3/3 on Prompt 1 and Prompt 2, 1/3 on Prompt 3)</li>
+      <li><b>Prompt 1</b>: <span class="num">150 tok/s</span> · 3/3 · <span class="num">3 min 7 s</span></li>
+      <li><b>Prompt 2</b>: <span class="num">145 tok/s</span> · 3/3 · <span class="num">2 min 10 s</span></li>
+      <li><b>Prompt 3</b>: <span class="num">150 tok/s</span> · 1/3 · <span class="num">9 s</span> — 2 of 3 checks wrong.</li>
+    </ul>
+
+    <h3>Setup</h3>
+
+    <ul>
+      <li><b>Model</b>: Qwen 4 26B</li>
+      <li><b>Quantization</b>: <code>NVFP4</code> through Basalt</li>
+      <li><b>Context window</b>: <span class="num">48k</span></li>
+    </ul>
+
+    <h3>Hardware and memory</h3>
+
+    <p>The run used <span class="num">16/16</span> GB of VRAM and <span class="num">26/32</span> GB of system RAM, with about <span class="num">7 GB</span> taken by the rest of the system.</p>
+
+    <h3>Verdict</h3>
+
+    <p>Running Qwen 4 26B as <code>NVFP4</code> through Basalt delivered very high throughput, around <span class="num">145–150 tok/s</span>, for fast turnaround on coding tasks. The trade-off was accuracy on Prompt 3, where the model got 2 of 3 checks wrong, so it's best suited to workflows where speed matters more than getting every detail right.</p>
+
+    <!-- ============================================================
+         END OF YOUR CONTENT — don't edit below this line
+         ============================================================ -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Consumer Bench ©</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/thefili2" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://x.com/filicodes" target="_blank" rel="noopener">X</a>
+    </div>
+  </footer>
+
+</body>
+</html>

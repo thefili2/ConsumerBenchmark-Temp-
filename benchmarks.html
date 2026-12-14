@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks — Consumer Bench</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" aria-label="Consumer Bench">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 18a9 9 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17.6 5.9 12.4 13" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word"><span>Consumer</span><span>Bench</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="benchmarks.html" class="active">Benchmarks</a>
+        <a href="the-rig.html">The Rig</a>
+        <a href="prompts.html">Prompts</a>
+        <a href="more-about.html">More about the project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1 class="page-title">Benchmarked models
+        <small>3 models · RTX 5060 Ti 16 GB · Ryzen 7 5800X · 32 GB DDR4</small>
+      </h1>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        <input id="search" type="text" placeholder="Search" aria-label="Search models" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table id="models-table">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Quantization</th>
+              <th scope="col">RAM</th>
+              <th scope="col">VRAM</th>
+              <th scope="col">Context</th>
+              <th scope="col">Avg tok/s</th>
+              <th scope="col">Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- To add a model: copy one <tr> block, paste it below, and edit the values.
+                 RAM, VRAM, Context and Avg tok/s use class="n" for the aligned mono column.
+                 Point the report link at that model's report page when you make one. -->
+            <tr>
+              <td>Qwen 4 35B</td><td>IQ3_XXS</td><td class="n">29 GB</td><td class="n">16 GB</td><td class="n">64k</td><td class="n tok">14–27</td>
+              <td><a class="report-link" href="report-qwen4.html">Full report</a></td>
+            </tr>
+            <tr>
+              <td>Gemma 4 26B</td><td>IQ3_XXS</td><td class="n">28 GB</td><td class="n">16 GB</td><td class="n">128k</td><td class="n tok">83–91</td>
+              <td><a class="report-link" href="report-gemma4.html">Full report</a></td>
+            </tr>
+            <tr>
+              <td>Qwen 4 (Basalt)</td><td>NVFP4</td><td class="n">26 GB</td><td class="n">16 GB</td><td class="n">48k</td><td class="n tok">145–150</td>
+              <td><a class="report-link" href="report-qwen4-basalt.html">Full report</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="no-results" id="no-results">No models match your search.</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Consumer Bench ©</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/thefili2" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://x.com/filicodes" target="_blank" rel="noopener">X</a>
+    </div>
+  </footer>
+
+  <script>
+    // Live search filter for the models table
+    const input = document.getElementById('search');
+    const rows = Array.from(document.querySelectorAll('#models-table tbody tr'));
+    const empty = document.getElementById('no-results');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      rows.forEach(row => {
+        const hit = row.textContent.toLowerCase().includes(q);
+        row.hidden = !hit;
+        if (hit) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    });
+  </script>
+
+</body>
+</html>

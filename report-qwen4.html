@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen 4 35B — Consumer Bench</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" aria-label="Consumer Bench">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 18a9 9 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17.6 5.9 12.4 13" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word"><span>Consumer</span><span>Bench</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="benchmarks.html" class="active">Benchmarks</a>
+        <a href="the-rig.html">The Rig</a>
+        <a href="prompts.html">Prompts</a>
+        <a href="more-about.html">More about the project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+
+    <!-- PAGE CONTENT — edit freely. Building blocks: <h1> title, <h2>/<h3> section
+         headings, <p> paragraphs, <ul><li> bullets, <code> inline badges.
+         Copy an existing block and edit it to add a new section. -->
+
+    <div class="article-meta">
+      <span>Published Dec 11, 2026</span>
+      <span>Consumer Bench Team</span>
+    </div>
+
+    <h1>Qwen 4 35B</h1>
+    <p class="lead"><code>IQ3_XXS</code> · <a href="the-rig.html">The rig</a></p>
+
+    <hr class="divider">
+
+    <h3>Overview</h3>
+
+    <p>Running a 35B-parameter model locally on a 16 GB GPU requires aggressive quantization and hybrid CPU/GPU offloading. Using the <b>ISTA LABS</b> <code>IQ3_XXS</code> quant inside Opencode CLI with a <b>64k context window</b> and <b>16k reasoning budget</b>, Qwen 4 35B scored on all three agentic coding prompts, showing that heavy quantization doesn't automatically break complex logic or tool use.</p>
+
+    <h3>Benchmark results</h3>
+
+    <ul>
+      <li><b>Overall score</b>: 9/9 (3/3 on Prompt 1, Prompt 2 and Prompt 3)</li>
+      <li><b>Prompt 1, Terminal Tetris</b>: <span class="num">13 min</span> · <span class="num">27 tok/s</span> — Built a playable ASCII Tetris clone with score/line tracking, next-piece preview, and full keyboard controls.</li>
+      <li><b>Prompt 2, A* Pathfinding Visualizer</b>: <span class="num">9 min</span> · <span class="num">14 tok/s</span> — Generated an interactive web UI supporting obstacle drawing, draggable start/goal nodes, maze generation, and heuristic selection.</li>
+      <li><b>Prompt 3</b>: <span class="num">1 min</span> · <span class="num">23 tok/s</span> — Completed accurately with fast turnaround.</li>
+    </ul>
+
+    <h3>Hardware and memory</h3>
+
+    <p>With <b>GPU offload maxed out</b>, <b>Flash Attention</b> enabled, and <b>quantized KV caches</b> (<code>Q8_0</code> for K, <code>Q4_0</code> for V), the workload saturated all <span class="num">16/16</span> GB of VRAM and spilled over into system memory, peaking at <span class="num">29/32</span> GB of RAM. Despite relying on DDR4 offloading, generation speeds stayed between <span class="num">14</span> and <span class="num">27 tok/s</span>, making it slow enough to require patience on multi-minute reasoning tasks, yet fully viable for unattended local coding workflows.</p>
+
+    <h3>Verdict</h3>
+
+    <p>If you have 16 GB of VRAM paired with 32 GB of system RAM, <code>IQ3_XXS</code> makes Qwen 4 35B usable for multi-step coding tasks. Throughput dips under heavier context loads, but accuracy held on every prompt.</p>
+
+    <!-- ============================================================
+         END OF YOUR CONTENT — don't edit below this line
+         ============================================================ -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Consumer Bench ©</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/thefili2" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://x.com/filicodes" target="_blank" rel="noopener">X</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report template — Consumer Bench</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" aria-label="Consumer Bench">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 18a9 9 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17.6 5.9 12.4 13" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word"><span>Consumer</span><span>Bench</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="benchmarks.html" class="active">Benchmarks</a>
+        <a href="the-rig.html">The Rig</a>
+        <a href="prompts.html">Prompts</a>
+        <a href="more-about.html">More about the project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+
+    <!-- ============================================================
+         REPORT TEMPLATE — copy this file to report-<model>.html and edit.
+         <h1> = page title        <h3> = section heading (like the existing reports)
+         <p>  = paragraph          <ul><li> = bullet list
+         <span class="num"> = aligned mono figure, e.g. 150 tok/s
+         <code> = quant names and settings
+         ============================================================ -->
+
+    <div class="article-meta">
+      <span>Published Dec 11, 2026</span>
+      <span>Consumer Bench Team</span>
+    </div>
+
+    <h1>Header 1</h1>
+    <p class="lead">One line of setup, like <code>IQ3_XXS</code> · <a href="the-rig.html">The rig</a></p>
+
+    <hr class="divider">
+
+    <p>Replace this with your introduction, for example which model and quantization you tested and what question the report answers.</p>
+
+    <h3>Overview</h3>
+
+    <p>Section text. Copy a heading plus a paragraph block to add a section. You can link to <a href="benchmarks.html">another page</a>.</p>
+
+    <h3>Benchmark results</h3>
+
+    <ul>
+      <li><b>Overall score</b>: <span class="num">0/0</span></li>
+      <li><b>Prompt 1</b>: <span class="num">0 tok/s</span> · 0/0 · <span class="num">0 min 0 s</span> — What it built and how well.</li>
+    </ul>
+
+    <h3>Hardware and memory</h3>
+
+    <p>Command or output block, optional. Edit the text inside <code>&lt;pre&gt;</code>, or delete the whole block.</p>
+
+    <div class="code-card">
+      <div class="code-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+        System configuration and command
+      </div>
+      <pre><code>$ your-command-here --flag value
+[INFO]   line of output
+[RESULT] line of output</code></pre>
+    </div>
+
+    <h3>Verdict</h3>
+
+    <p>Close with a short results or conclusion paragraph.</p>
+
+    <!-- ============================================================
+         END OF YOUR CONTENT — don't edit below this line
+         ============================================================ -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Consumer Bench ©</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/thefili2" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://x.com/filicodes" target="_blank" rel="noopener">X</a>
+    </div>
+  </footer>
+
+</body>
+</html>

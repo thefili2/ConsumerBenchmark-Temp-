@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The prompts — Consumer Bench</title>
+  <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo-link" href="index.html" aria-label="Consumer Bench">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 18a9 9 0 1 1 17 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17.6 5.9 12.4 13" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-word"><span>Consumer</span><span>Bench</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="benchmarks.html">Benchmarks</a>
+        <a href="the-rig.html">The Rig</a>
+        <a href="prompts.html" class="active">Prompts</a>
+        <a href="more-about.html">More about the project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- PROMPT PAGE — each prompt is a <section class="prompt"> with one .code-card.
+         The text inside <pre><code> is what the copy button sends to the clipboard,
+         so keep every prompt in one plain-text block. -->
+
+    <div class="page-head">
+      <h1 class="page-title">The prompts
+        <small>The same three prompts every model runs · <a href="benchmarks.html">Benchmarks</a></small>
+      </h1>
+    </div>
+
+    <section class="prompt">
+      <div class="code-card">
+        <div class="code-head">
+          <span class="prompt-num">Prompt 1</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre><code>Write a self-contained single-file Python script implementing a console (CLI) Tetris game using the standard library (`curses` on Unix/Linux or a clean fallback).
+
+Requirements:
+
+- All 7 tetrominoes (I, O, T, S, Z, J, L) with proper rotation and basic wall-kick.
+- Lateral, floor, and piece-locking collision detection, plus line clearing and score/level calculation.
+- No blocking `time.sleep` freezing key reads: use non-blocking input and an accurate time tick.
+- At the end, list in 5 lines the most fragile parts of your implementation.</code></pre>
+      </div>
+    </section>
+
+    <section class="prompt">
+      <div class="code-card">
+        <div class="code-head">
+          <span class="prompt-num">Prompt 2</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre><code>Create a single file `index.html` (HTML5, CSS, vanilla JS, zero external dependencies) that visualizes the A* pathfinding algorithm on a 30x20 grid.
+
+Requirements:
+
+- The user can draw/erase walls by dragging the mouse and move the Start and Goal nodes.
+- A "Start" button with step-by-step animation that distinctly colors: explored nodes (closed set), queued nodes (open set), and the final optimal path.
+- Heuristic selector (Manhattan vs Euclidean), animation speed slider, and a "Generate Random Maze" button.
+- Display statistics when finished: visited nodes, path length, and computation time.</code></pre>
+      </div>
+    </section>
+
+    <section class="prompt">
+      <div class="code-card">
+        <div class="code-head">
+          <span class="prompt-num">Prompt 3</span>
+          <button type="button" class="copy-btn">Copy</button>
+        </div>
+        <pre><code>Act as a Python interpreter mentally. Without running the code and without adding any text outside the requested format, compute the exact output returned for each of the 4 test cases below.
+
+Code:
+
+def step(state, cmd):
+    history, acc = state
+    parts = cmd.split(":")
+    op = parts[0]
+    if op == "ADD" and len(parts) == 2:
+        val = int(parts[1])
+        acc += val
+        history.append(acc)
+    elif op == "UNDO" and history:
+        history.pop()
+        acc = history[-1] if history else 0
+    elif op == "MUL" and len(parts) == 2:
+        acc *= int(parts[1])
+        history.append(acc)
+    return (history, acc)
+
+
+def run(cmds):
+    st = ([], 0)
+    for c in cmds:
+        st = step(st, c)
+    return st[1], len(st[0]), st[0][-1] if st[0] else None
+
+Cases:
+
+1) run(["ADD:5", "MUL:3", "UNDO", "ADD:2"])
+2) run(["UNDO", "ADD:-4", "MUL:2", "ADD:10"])
+3) run(["ADD:3", "INVALID", "MUL:4", "UNDO"])
+4) run(["ADD:10", "ADD:20", "UNDO", "UNDO", "ADD:7"])
+
+Required format (no markdown or comments):
+
+1: &lt;tuple_output&gt;
+2: &lt;tuple_output&gt;
+3: &lt;tuple_output&gt;
+4: &lt;tuple_output&gt;</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Consumer Bench ©</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/thefili2" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep">·</span>
+      <a href="https://x.com/filicodes" target="_blank" rel="noopener">X</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      var code = btn.closest('.code-card').querySelector('code').innerText;
+      btn.addEventListener('click', function () {
+        function done() {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        }
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(code).then(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          done();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
