@@ -1,0 +1,17 @@
+# Working documents that stay local and are NOT published with the site:
+# marketing plans, launch-post drafts, session summaries, notes, scratch files.
+docs/
+
+# Claude Code local settings
+.claude/
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Scratch
+tmp/
+*.tmp
