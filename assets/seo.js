@@ -4,9 +4,10 @@
    so each page only has to write its own description once. */
 (function () {
   var SITE = 'https://consumerbenchmark.xyz';
-  var ORIGIN = location.origin || SITE;
+  var ORIGIN = (location.protocol === 'http:' || location.protocol === 'https:') ? location.origin : SITE;
   var path = location.pathname.replace(/\/index\.html$/, '/');
-  var url = ORIGIN.replace(/\/$/, '') + path;
+  var live = location.protocol === 'http:' || location.protocol === 'https:';
+  var url = live ? ORIGIN.replace(/\/$/, '') + path : SITE + path.replace(/^.*\//, '/');
 
   var title = document.title;
   var descEl = document.querySelector('meta[name="description"]');
@@ -47,13 +48,11 @@
   link('canonical', url);
 
   // --- Analytics ( GoatCounter ) ---
-  // Replace "yourcode" with your site code from https://www.goatcounter.com/getting-started
-  var GC_CODE = 'yourcode';
-  if (GC_CODE !== 'yourcode') {
+  if (location.hostname !== 'localhost' && location.protocol !== 'file:') {
     var s = document.createElement('script');
-    s.defer = true;
-    s.dataset.goatcounter = 'count_url';
-    s.src = 'https://gc.zgo.at/count.js';
+    s.async = true;
+    s.src = '//gc.zgo.at/count.js';
+    s.dataset.goatcounter = 'https://filicodes.goatcounter.com/count';
     document.head.appendChild(s);
   }
 })();

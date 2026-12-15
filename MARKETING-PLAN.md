@@ -32,7 +32,7 @@ These are cheap, and they directly affect whether a visitor shares or leaves.
 | **Add Google Analytics (or Plausible/GoatCounter)** | Without it you can't tell which channel works. Track pageviews + clicks on "Full report" links. |
 | **Add `robots.txt` and `sitemap.xml`** | Help Google find and index the pages. |
 | **Add a "Search results" table at the top of `/benchmarks`** showing a small chart (tok/s vs. score per model) | A headline visual is what makes people share. Tables alone don't get shared. |
-| **Rename the GitHub repo** from `ConsumerBenchmark-Temp-` to something clean like `consumer-bench` | "Temp-" looks unfinished and hurts credibility if anyone clicks GitHub. |
+| ~~Rename the GitHub repo~~ — done, it's now `thefili2/consumer-benchmark` | |
 | **Add social links (`twitter:card`, `twitter:site` = @filicodes)** | Correct handle when the site is shared on X. |
 | **Add an RSS feed or "updated" line on the homepage** | Gives returning visitors a reason to come back. |
 
