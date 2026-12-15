@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benchmarks — Consumer Bench</title>
+  <meta name="description" content="Compare local coding models on one mid-range PC: tokens per second, accuracy score, RAM and VRAM use. Same prompts, same rig, every model.">
+  <meta name="keywords" content="local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <script src="assets/seo.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +43,21 @@
         <input id="search" type="text" placeholder="Search" aria-label="Search models" autocomplete="off">
       </div>
     </div>
+
+    <section class="chart-card" aria-labelledby="chart-title">
+      <h2 class="chart-title" id="chart-title">Speed vs. accuracy</h2>
+      <p class="chart-sub">Tokens per second (bar, top) and accuracy score (dot, bottom) per model, same prompts.</p>
+      <div class="chart" id="glance-chart" role="img" aria-label="Bar chart: Qwen 4 35B IQ3_XXS 27 tok/s, 9/9; Gemma 4 26B IQ3_XXS 91 tok/s, 7.5/9; Qwen 4 Basalt NVFP4 150 tok/s, 7/9.">
+        <!-- Row 1: speed -->
+        <div class="chart-row"><span class="chart-label">Qwen 4 35B <small>IQ3_XXS</small></span><span class="chart-track"><span class="chart-bar" style="width:18%"><b>27 tok/s</b></span></span></div>
+        <div class="chart-row"><span class="chart-label">Gemma 4 26B <small>IQ3_XXS</small></span><span class="chart-track"><span class="chart-bar" style="width:60.7%"><b>91 tok/s</b></span></span></div>
+        <div class="chart-row"><span class="chart-label">Qwen 4 (Basalt) <small>NVFP4</small></span><span class="chart-track"><span class="chart-bar" style="width:100%"><b>150 tok/s</b></span></span></div>
+        <!-- Row 2: accuracy -->
+        <div class="chart-row chart-row-acc"><span class="chart-label">Accuracy score</span><span class="chart-track acc"><span class="chart-dot" style="left:calc(100% - 16px)"><b>9/9</b></span></span></div>
+        <div class="chart-row chart-row-acc"><span class="chart-label"></span><span class="chart-track acc"><span class="chart-dot" style="left:83.3%"><b>7.5/9</b></span></span></div>
+        <div class="chart-row chart-row-acc"><span class="chart-label"></span><span class="chart-track acc"><span class="chart-dot" style="left:77.8%"><b>7/9</b></span></span></div>
+      </div>
+    </section>
 
     <div class="table-card">
       <div class="table-scroll">
@@ -103,6 +121,19 @@
       });
       empty.style.display = visible ? 'none' : 'block';
     });
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Local coding model benchmarks on one mid-range PC: tok/s, accuracy, memory.",
+    "dateModified": "2026-12-15",
+    "datePublished": "2026-12-15",
+    "mainEntityOfPage": "https://consumerbenchmark.xyz/benchmarks.html",
+    "author": {"@type": "Organization", "name": "Consumer Bench"},
+    "about": {"@type": "Thing", "name": "Local language models"}
+  }
   </script>
 
 </body>

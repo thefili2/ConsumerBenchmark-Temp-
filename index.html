@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consumer Bench</title>
+  <meta name="description" content="Local LLM coding benchmarks on an RTX 5060 Ti 16 GB, Ryzen 7 5800X and 32 GB DDR4. Tokens per second, accuracy and memory use, measured on hardware you can actually buy.">
+  <meta name="keywords" content="local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <script src="assets/seo.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,10 +42,28 @@
           <a class="btn btn-primary" href="benchmarks.html">View benchmarks</a>
           <a class="btn btn-secondary" href="the-rig.html">The rig</a>
         </div>
-        <p class="rig-note">Measured on <b>RTX 5060 Ti 16 GB</b> · <b>Ryzen 7 5800X</b> · <b>32 GB DDR4</b></p>
+        <p class="rig-note"><span>Measured on</span> <b>RTX 5060 Ti 16 GB</b> <span>·</span> <b>Ryzen 7 5800X</b> <span>·</span> <b>32 GB DDR4</b></p>
+
+        <dl class="hero-stats" aria-label="Latest results">
+          <div><dt>Fastest run</dt><dd class="num">150 <small>tok/s</small></dd></div>
+          <div><dt>Best accuracy</dt><dd class="num">9/9</dd></div>
+          <div><dt>Models tested</dt><dd class="num">3</dd></div>
+        </dl>
+
+        <p class="hero-cta">Want a model tested on the rig? <a href="https://github.com/thefili2/ConsumerBenchmark-Temp-/issues/new" target="_blank" rel="noopener">Request it on GitHub</a>.</p>
       </div>
     </div>
   </main>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Consumer Bench",
+    "url": "https://consumerbenchmark.xyz",
+    "description": "Standardized local LLM coding benchmarks on an ordinary mid-range PC."
+  }
+  </script>
 
   <footer class="site-footer">
     <div class="footer-inner">
