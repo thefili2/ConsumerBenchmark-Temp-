@@ -3,9 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About the project — Consumer Bench</title>
-  <meta name="description" content="Why Consumer Bench exists: standardized local LLM coding benchmarks on an ordinary mid-range PC, with the quant, context window and failures published.">
-  <meta name="keywords" content="local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <title>About — Consumer Benchmark Project — Consumer Bench</title>
+  <meta name="description" content="Why Consumer Bench exists: an independent, reproducible local AI benchmark that publishes real results from one ordinary mid-range PC, failures included.">
+  <meta name="keywords" content="Consumer Benchmark, Local AI Benchmark, about, local LLM, local AI, benchmarks, RTX 5060 Ti">
+  <meta name="theme-color" content="#07080d">
+  <link rel="canonical" href="https://consumerbenchmark.xyz/more-about.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Consumer Bench">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="About — Consumer Benchmark Project — Consumer Bench">
+  <meta property="og:description" content="Why Consumer Bench exists: an independent, reproducible local AI benchmark that publishes real results from one ordinary mid-range PC, failures included.">
+  <meta property="og:url" content="https://consumerbenchmark.xyz/more-about.html">
+  <meta property="og:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
+  <meta property="article:published_time" content="2026-12-11T00:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@filicodes">
+  <meta name="twitter:title" content="About — Consumer Benchmark Project — Consumer Bench">
+  <meta name="twitter:description" content="Why Consumer Bench exists: an independent, reproducible local AI benchmark that publishes real results from one ordinary mid-range PC, failures included.">
+  <meta name="twitter:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
   <script src="assets/seo.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +48,7 @@
         <a href="benchmarks.html">Benchmarks</a>
         <a href="the-rig.html">The Rig</a>
         <a href="prompts.html">Prompts</a>
-        <a href="more-about.html">More about the project</a>
+        <a href="more-about.html" class="active">More about the project</a>
       </nav>
     </div>
   </header>
@@ -40,12 +60,12 @@
          Copy an existing block and edit it to add a new section. -->
 
     <div class="article-meta">
-      <span>Updated Dec 11, 2026</span>
+      <span>Updated Dec 18, 2026</span>
       <span>Consumer Bench Team</span>
     </div>
 
     <h1>About the project</h1>
-    <p class="lead">Consumer Bench runs standardized coding benchmarks on an ordinary mid-range PC, so the numbers match what you'd see at home.</p>
+    <p class="lead">Consumer Bench is an independent consumer benchmark and local AI benchmark: standardized coding tasks on an ordinary mid-range PC, so the numbers match what you'd see at home.</p>
 
     <hr class="divider">
 
@@ -56,7 +76,7 @@
     <h2>How we test</h2>
 
     <ul>
-      <li>Each model runs the the same three <a href="prompts.html">coding prompts</a>, served locally with the quant most people would actually download</li>
+      <li>Each model runs the same three <a href="prompts.html">coding prompts</a>, served locally with the quant most people would actually download</li>
       <li>Every run records tokens per second, time to finish, accuracy checks, and VRAM and RAM usage</li>
       <li>Every result is published as a full report, quant, context window and failures included</li>
     </ul>
@@ -84,13 +104,21 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Why Consumer Bench benchmarks local LLMs on ordinary hardware.",
-    "dateModified": "2026-12-11",
-    "datePublished": "2026-12-11",
-    "mainEntityOfPage": "https://consumerbenchmark.xyz/more-about.html",
-    "author": {"@type": "Organization", "name": "Consumer Bench"},
-    "about": {"@type": "Thing", "name": "Local language models"}
+    "@type": "AboutPage",
+    "name": "About the Consumer Benchmark project",
+    "description": "Why Consumer Bench exists: an independent, reproducible local AI benchmark that publishes real results from one ordinary mid-range PC, failures included.",
+    "url": "https://consumerbenchmark.xyz/more-about.html",
+    "inLanguage": "en",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Consumer Bench",
+      "url": "https://consumerbenchmark.xyz/",
+      "sameAs": [
+        "https://github.com/thefili2",
+        "https://x.com/filicodes"
+      ]
+    },
+    "isPartOf": {"@type": "WebSite", "name": "Consumer Bench", "url": "https://consumerbenchmark.xyz/"}
   }
   </script>
 

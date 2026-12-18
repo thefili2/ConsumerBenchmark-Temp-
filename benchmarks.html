@@ -3,9 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Benchmarks — Consumer Bench</title>
-  <meta name="description" content="Compare local coding models on one mid-range PC: tokens per second, accuracy score, RAM and VRAM use. Same prompts, same rig, every model.">
-  <meta name="keywords" content="local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <title>Local AI Benchmark Results — Consumer Bench</title>
+  <meta name="description" content="Compare Consumer Benchmark results: tokens per second, accuracy, RAM and VRAM for local AI models on an RTX 5060 Ti 16 GB, Ryzen 7 5800X and 32 GB DDR4.">
+  <meta name="keywords" content="Consumer Benchmark, Local AI Benchmark, local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <meta name="theme-color" content="#07080d">
+  <link rel="canonical" href="https://consumerbenchmark.xyz/benchmarks.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Consumer Bench">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Local AI Benchmark Results — Consumer Bench">
+  <meta property="og:description" content="Compare Consumer Benchmark results: tokens per second, accuracy, RAM and VRAM for local AI models on an RTX 5060 Ti 16 GB, Ryzen 7 5800X and 32 GB DDR4.">
+  <meta property="og:url" content="https://consumerbenchmark.xyz/benchmarks.html">
+  <meta property="og:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@filicodes">
+  <meta name="twitter:title" content="Local AI Benchmark Results — Consumer Bench">
+  <meta name="twitter:description" content="Compare Consumer Benchmark results: tokens per second, accuracy, RAM and VRAM for local AI models on an RTX 5060 Ti 16 GB, Ryzen 7 5800X and 32 GB DDR4.">
+  <meta name="twitter:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
   <script src="assets/seo.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,14 +53,16 @@
 
   <main class="page">
     <div class="page-head">
-      <h1 class="page-title">Benchmarked models
-        <small>3 models · RTX 5060 Ti 16 GB · Ryzen 7 5800X · 32 GB DDR4</small>
+      <h1 class="page-title">Local AI benchmark results
+        <small>Consumer Benchmark · 3 models · RTX 5060 Ti 16 GB · Ryzen 7 5800X · 32 GB DDR4</small>
       </h1>
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
         <input id="search" type="text" placeholder="Search" aria-label="Search models" autocomplete="off">
       </div>
     </div>
+
+    <p class="page-intro">Results from the Consumer Benchmark: one local AI benchmark rig, the <a href="prompts.html">same three prompts</a>, and every model measured the same way. Search by model or quant to compare speed, accuracy and memory.</p>
 
     <section class="chart-card" aria-labelledby="chart-title">
       <h2 class="chart-title" id="chart-title">Speed vs. accuracy</h2>
@@ -62,6 +82,7 @@
     <div class="table-card">
       <div class="table-scroll">
         <table id="models-table">
+          <caption class="sr-only">Consumer Benchmark results: models tested on the RTX 5060 Ti 16 GB rig, with quantization, RAM, VRAM, context window, average tokens per second and links to full reports.</caption>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -126,13 +147,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Local coding model benchmarks on one mid-range PC: tok/s, accuracy, memory.",
-    "dateModified": "2026-12-15",
-    "datePublished": "2026-12-15",
-    "mainEntityOfPage": "https://consumerbenchmark.xyz/benchmarks.html",
-    "author": {"@type": "Organization", "name": "Consumer Bench"},
-    "about": {"@type": "Thing", "name": "Local language models"}
+    "@type": "Dataset",
+    "@id": "https://consumerbenchmark.xyz/benchmarks.html#dataset",
+    "name": "Consumer Bench local AI benchmark results",
+    "description": "Coding model speed, accuracy, RAM and VRAM use measured on one mid-range PC: RTX 5060 Ti 16 GB, Ryzen 7 5800X and 32 GB DDR4.",
+    "url": "https://consumerbenchmark.xyz/benchmarks.html",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "keywords": ["Consumer Benchmark", "Local AI Benchmark", "local LLM", "tokens per second", "accuracy"],
+    "creator": {"@type": "Organization", "name": "Consumer Bench", "url": "https://consumerbenchmark.xyz/"},
+    "variableMeasured": [
+      {"@type": "PropertyValue", "name": "Tokens per second"},
+      {"@type": "PropertyValue", "name": "Accuracy score"},
+      {"@type": "PropertyValue", "name": "System RAM use"},
+      {"@type": "PropertyValue", "name": "VRAM use"},
+      {"@type": "PropertyValue", "name": "Context window"}
+    ]
   }
   </script>
 

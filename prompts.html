@@ -3,9 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The prompts — Consumer Bench</title>
-  <meta name="description" content="The three standardized coding prompts every model on Consumer Bench runs: a CLI Tetris game, an A* pathfinding visualizer, and a Python interpreter trace.">
-  <meta name="keywords" content="local LLM, local AI, benchmarks, RTX 5060 Ti, llama.cpp, GGUF, quantization, coding model">
+  <title>Coding Prompts — Local AI Benchmark — Consumer Bench</title>
+  <meta name="description" content="The three standardized prompts behind the Consumer Benchmark: a CLI Tetris game, an A* pathfinding visualizer and a Python trace, each scored out of 3.">
+  <meta name="keywords" content="Consumer Benchmark, Local AI Benchmark, coding prompts, local LLM, local AI, benchmarks, RTX 5060 Ti, coding model">
+  <meta name="theme-color" content="#07080d">
+  <link rel="canonical" href="https://consumerbenchmark.xyz/prompts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Consumer Bench">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Coding Prompts — Local AI Benchmark — Consumer Bench">
+  <meta property="og:description" content="The three standardized prompts behind the Consumer Benchmark: a CLI Tetris game, an A* pathfinding visualizer and a Python trace, each scored out of 3.">
+  <meta property="og:url" content="https://consumerbenchmark.xyz/prompts.html">
+  <meta property="og:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
+  <meta property="article:published_time" content="2026-12-11T00:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00+00:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@filicodes">
+  <meta name="twitter:title" content="Coding Prompts — Local AI Benchmark — Consumer Bench">
+  <meta name="twitter:description" content="The three standardized prompts behind the Consumer Benchmark: a CLI Tetris game, an A* pathfinding visualizer and a Python trace, each scored out of 3.">
+  <meta name="twitter:image" content="https://consumerbenchmark.xyz/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Consumer Bench social card: local LLM coding measured on a $1,300 PC, with the rig specs and 150 tok/s, 9/9 accuracy and 3 prompts.">
   <script src="assets/seo.js"></script>
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,14 +61,16 @@
 
     <div class="page-head">
       <h1 class="page-title">The prompts
-        <small>The same three prompts every model runs · <a href="benchmarks.html">Benchmarks</a></small>
+        <small>The same three prompts every Consumer Benchmark run uses · <a href="benchmarks.html">Benchmarks</a></small>
       </h1>
     </div>
+
+    <p class="page-intro">Copy the prompts below to reproduce a run. They are the fixed half of this local AI benchmark: same wording, same three checks, every model.</p>
 
     <section class="prompt">
       <div class="code-card">
         <div class="code-head">
-          <span class="prompt-num">Prompt 1</span>
+          <h2 class="prompt-num">Prompt 1 <span>Terminal Tetris</span></h2>
           <button type="button" class="copy-btn">Copy</button>
         </div>
         <pre><code>Write a self-contained single-file Python script implementing a console (CLI) Tetris game using the standard library (`curses` on Unix/Linux or a clean fallback).
@@ -65,7 +87,7 @@ Requirements:
     <section class="prompt">
       <div class="code-card">
         <div class="code-head">
-          <span class="prompt-num">Prompt 2</span>
+          <h2 class="prompt-num">Prompt 2 <span>A* Pathfinding Visualizer</span></h2>
           <button type="button" class="copy-btn">Copy</button>
         </div>
         <pre><code>Create a single file `index.html` (HTML5, CSS, vanilla JS, zero external dependencies) that visualizes the A* pathfinding algorithm on a 30x20 grid.
@@ -82,7 +104,7 @@ Requirements:
     <section class="prompt">
       <div class="code-card">
         <div class="code-head">
-          <span class="prompt-num">Prompt 3</span>
+          <h2 class="prompt-num">Prompt 3 <span>Python Interpreter Trace</span></h2>
           <button type="button" class="copy-btn">Copy</button>
         </div>
         <pre><code>Act as a Python interpreter mentally. Without running the code and without adding any text outside the requested format, compute the exact output returned for each of the 4 test cases below.
@@ -167,12 +189,16 @@ Required format (no markdown or comments):
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "The three standardized coding prompts every Consumer Bench model runs.",
-    "dateModified": "2026-12-11",
+    "headline": "Consumer Benchmark prompts: the three standardized coding tasks behind every local AI benchmark run.",
+    "description": "The three prompts every Consumer Benchmark model runs: a CLI Tetris game, an A* pathfinding visualizer and a Python interpreter trace, each scored out of 3.",
+    "dateModified": "2026-12-18",
     "datePublished": "2026-12-11",
+    "inLanguage": "en",
     "mainEntityOfPage": "https://consumerbenchmark.xyz/prompts.html",
     "author": {"@type": "Organization", "name": "Consumer Bench"},
-    "about": {"@type": "Thing", "name": "Software benchmark"}
+    "publisher": {"@type": "Organization", "name": "Consumer Bench", "url": "https://consumerbenchmark.xyz/"},
+    "isPartOf": {"@type": "WebSite", "name": "Consumer Bench", "url": "https://consumerbenchmark.xyz/"},
+    "about": {"@type": "Thing", "name": "Local AI coding benchmark prompts"}
   }
   </script>
 
